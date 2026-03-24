@@ -22,3 +22,14 @@ export interface GenerateResponse {
 export interface GenerateRequest {
   feedback: string;
 }
+
+export interface PipelineEntry {
+  id: string;
+  receivedAt: string;      // ISO timestamp
+  source: string;          // user-agent snippet or caller-supplied name
+  feedbackSnippet: string; // first 200 chars
+  model: string;
+  summary: string;
+  backlogItems: BacklogItem[];
+  pushed: Record<string, string>; // `${itemId}:${destination}` -> url/ref
+}

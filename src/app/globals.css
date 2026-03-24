@@ -1,73 +1,144 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020817;
-  --foreground: #f1f5f9;
+  --ink:    #111111;
+  --cream:  #F7F3EC;
+  --paper:  #FDFBF8;
+  --rule:   #D9D3C8;
+  --muted:  #8A8078;
+  --red:    #C8321A;
+  --red-bg: #FDF1EE;
+  --blue:   #1847C2;
+  --blue-bg:#EEF3FD;
+  --green:  #1A7A4A;
+  --green-bg:#EEF8F3;
+  --amber:  #B45309;
+  --amber-bg:#FEF7EA;
+
+  /* Priority tokens */
+  --priority-critical-ink: #C8321A;
+  --priority-critical-bg:  #FDF1EE;
+  --priority-high-ink:     #B45309;
+  --priority-high-bg:      #FEF7EA;
+  --priority-medium-ink:   #1847C2;
+  --priority-medium-bg:    #EEF3FD;
+  --priority-low-ink:      #5A6472;
+  --priority-low-bg:       #F0F2F4;
+
+  /* Type tokens */
+  --type-feature:     #1A45B8;
+  --type-bug:         #C0321A;
+  --type-enhancement: #1A6640;
+  --type-research:    #6B3FA0;
+}
+
+[data-theme="dark"] {
+  --ink:    #EDE8E2;
+  --cream:  #1C1915;
+  --paper:  #141210;
+  --rule:   #2E2A25;
+  --muted:  #7A7068;
+  --red:    #E05545;
+  --red-bg: #2A1512;
+  --blue:   #5B84E8;
+  --blue-bg:#0E1628;
+  --green:  #4DB882;
+  --green-bg:#0D2017;
+  --amber:  #E08C3D;
+  --amber-bg:#261908;
+
+  /* Priority tokens — dark */
+  --priority-critical-ink: #E05545;
+  --priority-critical-bg:  #2A1512;
+  --priority-high-ink:     #E08C3D;
+  --priority-high-bg:      #261908;
+  --priority-medium-ink:   #5B84E8;
+  --priority-medium-bg:    #0E1628;
+  --priority-low-ink:      #8A97A8;
+  --priority-low-bg:       #1C2228;
+
+  /* Type tokens — dark */
+  --type-feature:     #5B84E8;
+  --type-bug:         #E05545;
+  --type-enhancement: #4DB882;
+  --type-research:    #9B7FE0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #a78bfa 0%, #818cf8 50%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* ── Editorial utilities ── */
+
+.ink-border {
+  border: 1.5px solid var(--ink);
 }
 
-.card-glow {
-  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.15), 0 4px 24px rgba(0, 0, 0, 0.4);
+.rule-border {
+  border: 1.5px solid var(--rule);
 }
 
-.card-glow:hover {
-  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.35), 0 8px 32px rgba(0, 0, 0, 0.5);
+.thick-border {
+  border: 2.5px solid var(--ink);
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Priority left-accent strips */
+.priority-critical { border-left: 4px solid var(--priority-critical-ink); }
+.priority-high     { border-left: 4px solid var(--priority-high-ink); }
+.priority-medium   { border-left: 4px solid var(--priority-medium-ink); }
+.priority-low      { border-left: 4px solid var(--priority-low-ink); }
+
+/* Slide-in animation — no translateY bounce, just opacity */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.slide-in {
+  animation: slideIn 0.3s ease-out both;
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.4s ease-out forwards;
+/* Large editorial counter number */
+.counter {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4); }
-  70% { box-shadow: 0 0 0 10px rgba(139, 92, 246, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+/* Stamp / badge — no border-radius */
+.stamp {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
 }
 
-.pulse-ring {
-  animation: pulse-ring 2s infinite;
+/* Focus ring — ink colored */
+*:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0f172a;
-}
-::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #475569;
-}
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--rule); }
+::-webkit-scrollbar-thumb:hover { background: #b0a898; }
+

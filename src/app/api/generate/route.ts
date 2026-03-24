@@ -44,6 +44,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const feedback: string = body?.feedback;
 
+
     if (!feedback || typeof feedback !== 'string' || feedback.trim().length < 10) {
       return NextResponse.json(
         { error: 'Please provide at least 10 characters of feedback.' },
@@ -58,18 +59,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const apiKey = process.env.OPENAI_API_KEY;
+    const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
       return NextResponse.json(
-        { error: 'OpenAI API key is not configured.' },
+        { error: 'OpenRouter API key is not configured.' },
         { status: 500 }
       );
     }
 
-    const client = new OpenAI({ apiKey });
+    const model: string = body?.model || 'anthropic/claude-opus-4';
+
+    const client = new OpenAI({
+      apiKey,
+      baseURL: 'https://openrouter.ai/api/v1',
+    });
 
     const completion = await client.chat.completions.create({
-      model: 'gpt-4o',
+      model,
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         {

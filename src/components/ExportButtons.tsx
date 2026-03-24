@@ -125,35 +125,40 @@ export default function ExportButtons({ items, summary }: ExportButtonsProps) {
 
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <span className="text-xs font-medium text-slate-500 uppercase tracking-wide mr-1">Export:</span>
+      <span className="font-mono text-xs uppercase tracking-widest" style={{ color: 'var(--muted)', marginRight: '4px' }}>
+        Export:
+      </span>
 
-      <button
-        onClick={exportMarkdown}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 hover:text-slate-100 transition-colors"
-      >
-        <span>📄</span> Markdown
-      </button>
-
-      <button
-        onClick={exportCSV}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 hover:text-slate-100 transition-colors"
-      >
-        <span>📊</span> CSV
-      </button>
-
-      <button
-        onClick={exportJSON}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 hover:text-slate-100 transition-colors"
-      >
-        <span>⚙️</span> JSON
-      </button>
-
-      <button
-        onClick={copyAllMarkdown}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 hover:text-slate-100 transition-colors"
-      >
-        <span>⎘</span> Copy All
-      </button>
+      {[
+        { label: '.md', onClick: exportMarkdown, title: 'Download Markdown' },
+        { label: '.csv', onClick: exportCSV, title: 'Download CSV' },
+        { label: '.json', onClick: exportJSON, title: 'Download JSON' },
+        { label: 'Copy', onClick: copyAllMarkdown, title: 'Copy all as Markdown' },
+      ].map(({ label, onClick, title }) => (
+        <button
+          key={label}
+          onClick={onClick}
+          title={title}
+          className="font-mono text-xs px-2.5 py-1 transition-colors"
+          style={{
+            border: '1px solid var(--rule)',
+            color: 'var(--muted)',
+            background: 'var(--paper)',
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.background = 'var(--ink)';
+            (e.currentTarget as HTMLButtonElement).style.color = 'var(--paper)';
+            (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--ink)';
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.background = 'var(--paper)';
+            (e.currentTarget as HTMLButtonElement).style.color = 'var(--muted)';
+            (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--rule)';
+          }}
+        >
+          {label}
+        </button>
+      ))}
     </div>
   );
 }
