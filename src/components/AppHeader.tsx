@@ -67,7 +67,7 @@ export default function AppHeader() {
 
           {/* GitHub */}
           <a
-            href="https://github.com/Blackboxapp"
+            href="https://github.com/MWade09/Product-Backlog-Generator"
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono text-xs uppercase tracking-wider px-3 py-1.5 hidden sm:inline-block"
